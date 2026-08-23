@@ -1,5 +1,13 @@
 import React, { createContext, useState, useContext, useEffect } from 'react';
 import { studentService, initializeDatabase } from '../services/dataService';
+import { auth } from '../services/firebase';
+import {
+  createUserWithEmailAndPassword,
+  onAuthStateChanged,
+  signInWithEmailAndPassword,
+  signOut,
+  updateProfile
+} from 'firebase/auth';
 
 const AuthContext = createContext();
 
@@ -10,34 +18,37 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // Restore sessions from localStorage on load
   useEffect(() => {
-    try {
-      initializeDatabase();
+    initializeDatabase();
 
-      // Check admin session
-      const savedAdminSession = localStorage.getItem('adminSession');
-      if (savedAdminSession) {
+    const savedAdminSession = localStorage.getItem('adminSession');
+    if (savedAdminSession) {
+      try {
         const parsed = JSON.parse(savedAdminSession);
-        if (parsed && parsed.username) {
-          setIsAdmin(true);
-        }
+        if (parsed?.username) setIsAdmin(true);
+      } catch (sessionError) {
+        localStorage.removeItem('adminSession');
+      }
+    }
+
+    return onAuthStateChanged(auth, async (firebaseUser) => {
+      if (!firebaseUser) {
+        setUser(null);
+        setUserData(null);
+        setLoading(false);
+        return;
       }
 
-      // Check student session
-      const savedStudentSession = localStorage.getItem('studentSession');
-      if (savedStudentSession) {
-        const student = JSON.parse(savedStudentSession);
-        if (student && student.id) {
-          setUser({ uid: student.id, email: student.email, displayName: student.studentName || student.name });
-          setUserData(student);
-        }
-      }
-    } catch (e) {
-      console.error('Session restoration error:', e);
-    } finally {
+      const student = await studentService.getStudent(firebaseUser.uid);
+      setUser({
+        uid: firebaseUser.uid,
+        email: firebaseUser.email,
+        displayName: firebaseUser.displayName || student?.studentName || student?.name,
+        role: 'student'
+      });
+      setUserData(student);
       setLoading(false);
-    }
+    });
   }, []);
 
   // Student login by Username or Email + Password
@@ -48,42 +59,39 @@ export function AuthProvider({ children }) {
         throw new Error('Please enter both username/email and password');
       }
 
-      const students = await studentService.getStudents();
       const cleanId = identifier.trim().toLowerCase();
 
-      const matchedStudent = students.find(s => 
-        (s.username && s.username.toLowerCase() === cleanId) ||
-        (s.email && s.email.toLowerCase() === cleanId) ||
-        (s.phone && s.phone === cleanId) ||
-        (s.tuitionRollNumber && s.tuitionRollNumber.toLowerCase() === cleanId)
-      );
-
-      if (!matchedStudent) {
-        throw new Error('No account found with this username or email. Please check your credentials or register.');
+      let email = cleanId;
+      if (!cleanId.includes('@')) {
+        const students = await studentService.getStudents();
+        const matchedStudent = students.find(student =>
+          student.username?.toLowerCase() === cleanId ||
+          student.phone === cleanId ||
+          student.tuitionRollNumber?.toLowerCase() === cleanId
+        );
+        if (!matchedStudent?.email) {
+          throw new Error('No account found with this username or email. Please check your credentials or register.');
+        }
+        email = matchedStudent.email;
       }
 
-      if (matchedStudent.status === 'inactive') {
+      const credential = await signInWithEmailAndPassword(auth, email, password);
+      const matchedStudent = await studentService.getStudent(credential.user.uid);
+      if (matchedStudent?.status === 'inactive') {
+        await signOut(auth);
         throw new Error('Your student account is currently inactive. Please contact Anand Varma on WhatsApp.');
       }
 
-      // Verify password
-      const storedPassword = matchedStudent.password || 'password123';
-      if (storedPassword !== password) {
-        throw new Error('Invalid password. Please try again or use Forgot Password.');
-      }
-
-      // Login success
       const authUser = {
-        uid: matchedStudent.id,
-        email: matchedStudent.email,
-        displayName: matchedStudent.studentName || matchedStudent.name || matchedStudent.username,
+        uid: credential.user.uid,
+        email: credential.user.email,
+        displayName: credential.user.displayName || matchedStudent?.studentName || matchedStudent?.name,
         role: 'student'
       };
 
       setUser(authUser);
       setUserData(matchedStudent);
       setIsAdmin(false);
-      localStorage.setItem('studentSession', JSON.stringify(matchedStudent));
 
       return authUser;
     } catch (err) {
@@ -102,7 +110,6 @@ export function AuthProvider({ children }) {
         phone,
         email,
         username: email.split('@')[0] || 'student_' + Date.now().toString().slice(-4),
-        password: password || 'password123',
         standard: 'Science',
         school: '',
         fatherName: '',
@@ -112,20 +119,20 @@ export function AuthProvider({ children }) {
         status: 'active'
       };
 
-      const studentId = await studentService.addStudent(newStudent);
-      newStudent.id = studentId;
+      const credential = await createUserWithEmailAndPassword(auth, email, password);
+      await updateProfile(credential.user, { displayName });
+      const studentId = await studentService.addStudent(newStudent, credential.user.uid);
+      newStudent.id = credential.user.uid;
 
       const authUser = {
-        uid: studentId,
-        email,
-        displayName,
+        uid: credential.user.uid,
+        email: credential.user.email,
+        displayName: credential.user.displayName || displayName,
         role: 'student'
       };
 
       setUser(authUser);
       setUserData(newStudent);
-      localStorage.setItem('studentSession', JSON.stringify(newStudent));
-
       return authUser;
     } catch (err) {
       setError(err.message);
@@ -173,6 +180,7 @@ export function AuthProvider({ children }) {
       setIsAdmin(false);
       localStorage.removeItem('studentSession');
       localStorage.removeItem('adminSession');
+      await signOut(auth);
     } catch (err) {
       setError(err.message);
       throw err;
@@ -185,7 +193,6 @@ export function AuthProvider({ children }) {
       const fresh = await studentService.getStudent(userData.id);
       if (fresh) {
         setUserData(fresh);
-        localStorage.setItem('studentSession', JSON.stringify(fresh));
       }
     }
   };

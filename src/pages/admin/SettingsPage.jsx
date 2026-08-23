@@ -9,7 +9,7 @@ export default function SettingsPage() {
     tagline: 'Learn & Shop Online',
     poweredBy: 'Anand Varma',
     tuitionName: 'Guide Classes',
-    whatsappNumber: '919876543210',
+    whatsappNumber: '919657060806',
     supportEmail: 'support@projectwala.com',
     address: 'Guide Classes Center, Near City Tower, India',
     defaultGST: 18,

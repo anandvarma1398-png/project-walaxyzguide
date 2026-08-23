@@ -382,7 +382,7 @@ const DEFAULT_SETTINGS = {
   tagline: 'Learn & Shop Online',
   poweredBy: 'Anand Varma',
   tuitionName: 'Guide Classes',
-  whatsappNumber: '919876543210',
+  whatsappNumber: '919657060806',
   supportEmail: 'support@projectwala.com',
   address: 'Guide Classes Center, Near City Tower, India',
   defaultGST: 18,
@@ -432,37 +432,53 @@ initializeDatabase();
 // ============ STUDENTS SERVICE ============
 export const studentService = {
   async getStudents() {
-    return getLocal(STORAGE_KEYS.STUDENTS, DEFAULT_STUDENTS);
+    try {
+      const snapshot = await getDocs(collection(db, 'students'));
+      if (snapshot.empty) {
+        return getLocal(STORAGE_KEYS.STUDENTS, DEFAULT_STUDENTS);
+      }
+      return snapshot.docs.map(studentDoc => ({ id: studentDoc.id, ...studentDoc.data() }));
+    } catch (error) {
+      console.warn('Falling back to local students:', error.message);
+      return getLocal(STORAGE_KEYS.STUDENTS, DEFAULT_STUDENTS);
+    }
   },
 
   async getStudent(id) {
+    try {
+      const studentSnapshot = await getDoc(doc(db, 'students', id));
+      if (studentSnapshot.exists()) {
+        return { id: studentSnapshot.id, ...studentSnapshot.data() };
+      }
+    } catch (error) {
+      console.warn('Unable to load student from Firebase:', error.message);
+    }
+
     const students = getLocal(STORAGE_KEYS.STUDENTS, DEFAULT_STUDENTS);
     return students.find(s => s.id === id || s.userId === id || s.username === id) || null;
   },
 
-  async addStudent(data) {
+  async addStudent(data, id = data.id || 'std-' + Date.now()) {
     const students = getLocal(STORAGE_KEYS.STUDENTS, DEFAULT_STUDENTS);
     const newStudent = {
-      id: 'std-' + Date.now(),
+      id,
       status: 'active',
       joinedDate: new Date().toISOString().split('T')[0],
       createdAt: new Date().toISOString(),
       assignedCourses: data.course ? [data.course] : (data.assignedCourses || ['course-science-10']),
       ...data
     };
-    students.unshift(newStudent);
-    setLocal(STORAGE_KEYS.STUDENTS, students);
 
-    // Also try Firebase if configured
     try {
-      if (db) {
-        await addDoc(collection(db, 'students'), newStudent);
-      }
-    } catch (e) {
-      // ignore
+      const { id: _id, password: _password, ...studentData } = newStudent;
+      await setDoc(doc(db, 'students', id), studentData);
+    } catch (error) {
+      console.warn('Firebase student write failed; saving locally:', error.message);
+      students.unshift(newStudent);
+      setLocal(STORAGE_KEYS.STUDENTS, students);
     }
 
-    return newStudent.id;
+    return id;
   },
 
   async updateStudent(id, data) {

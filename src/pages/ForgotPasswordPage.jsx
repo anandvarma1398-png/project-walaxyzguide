@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { generateWhatsAppMessage, generateWhatsAppLink, getWhatsAppNumber } from '../utils/whatsapp';
+import { studentService } from '../services/dataService';
+import { auth } from '../services/firebase';
+import { sendPasswordResetEmail } from 'firebase/auth';
 import { User, MessageCircle, ArrowLeft, KeyRound, ShieldAlert, GraduationCap, Sparkles } from 'lucide-react';
 
 export default function ForgotPasswordPage() {
@@ -10,7 +13,7 @@ export default function ForgotPasswordPage() {
 
   const navigate = useNavigate();
 
-  const handleResetRequest = (e) => {
+  const handleResetRequest = async (e) => {
     e.preventDefault();
     setError('');
 
@@ -19,7 +22,26 @@ export default function ForgotPasswordPage() {
       return;
     }
 
-    setShowWhatsApp(true);
+    try {
+      let email = username.trim();
+      if (!email.includes('@')) {
+        const students = await studentService.getStudents();
+        const student = students.find(item =>
+          item.username?.toLowerCase() === email.toLowerCase() ||
+          item.tuitionRollNumber?.toLowerCase() === email.toLowerCase()
+        );
+        email = student?.email || '';
+      }
+
+      if (!email) {
+        throw new Error('We could not find an email for that student account.');
+      }
+
+      await sendPasswordResetEmail(auth, email);
+      setShowWhatsApp(true);
+    } catch (err) {
+      setError(err.message || 'Unable to send the password reset email.');
+    }
   };
 
   const handleWhatsAppContact = () => {

@@ -1,6 +1,6 @@
 // WhatsApp integration utilities for PROJECT WALA (Powered by Anand Varma / Guide Classes)
 
-export const DEFAULT_WHATSAPP_NUMBER = '919876543210';
+export const DEFAULT_WHATSAPP_NUMBER = '919657060806';
 
 export const getWhatsAppNumber = () => {
   try {
