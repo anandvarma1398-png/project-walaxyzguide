@@ -1,0 +1,1950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PROJECT WALA | Education & Store • Powered by Anand Varma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ================= GLOBAL STYLES & DESIGN SYSTEM ================= */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --primary:#2563eb;
+  --primary-hover:#1d4ed8;
+  --primary-light:#eff6ff;
+  --primary-glow:rgba(37,99,235,0.25);
+  --dark:#0f172a;
+  --dark-surface:#1e293b;
+  --muted:#64748b;
+  --bg:#f8fafc;
+  --card:#ffffff;
+  --line:#e2e8f0;
+  --green:#16a34a;
+  --green-bg:#dcfce7;
+  --amber:#d97706;
+  --amber-bg:#fef3c7;
+  --red:#dc2626;
+  --red-bg:#fee2e2;
+  --purple:#7c3aed;
+  --purple-bg:#ede9fe;
+}
+body{
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;
+  background:var(--bg);
+  color:var(--dark);
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0;transition:all .2s ease}
+.hidden{display:none!important}
+.screen{min-height:100vh}
+
+/* ================= AUTHENTICATION ================= */
+.auth{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  background:radial-gradient(circle at top right,#dbeafe,transparent 50%),radial-gradient(circle at bottom left,#eff6ff,transparent 50%),#f8fafc;
+  min-height:100vh;
+}
+.auth-card{
+  width:min(440px,100%);
+  background:var(--card);
+  padding:36px;
+  border-radius:24px;
+  box-shadow:0 25px 60px -15px rgba(15,23,42,0.12),0 0 1px 1px rgba(15,23,42,0.05);
+  border:1px solid var(--line);
+}
+.logo{
+  font-size:26px;
+  font-weight:900;
+  color:var(--primary);
+  letter-spacing:-0.5px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.tag{color:var(--muted);font-size:13px;font-weight:600;margin:6px 0 22px;letter-spacing:0.5px}
+.field{margin:14px 0}
+.field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:#334155}
+.field input,.field select,.field textarea{
+  width:100%;
+  padding:12px 14px;
+  border:1.5px solid var(--line);
+  border-radius:12px;
+  outline:none;
+  background:#fff;
+  color:var(--dark);
+  font-size:14px;
+  transition:all .2s ease;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  border-color:var(--primary);
+  box-shadow:0 0 0 3px var(--primary-glow);
+}
+.primary{
+  background:var(--primary);
+  color:#fff;
+  padding:12px 18px;
+  border-radius:12px;
+  font-weight:700;
+  font-size:14px;
+  width:100%;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  box-shadow:0 4px 14px var(--primary-glow);
+}
+.primary:hover{background:var(--primary-hover);transform:translateY(-1px);box-shadow:0 6px 20px var(--primary-glow)}
+.secondary{
+  background:var(--primary-light);
+  color:var(--primary);
+  padding:10px 14px;
+  border-radius:10px;
+  font-weight:700;
+  font-size:13px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+}
+.secondary:hover{background:#dbeafe;color:var(--primary-hover)}
+.btn-danger{background:var(--red-bg);color:var(--red);padding:8px 12px;border-radius:8px;font-weight:700;font-size:12px}
+.btn-danger:hover{background:#fecaca}
+.btn-edit{background:#dbeafe;color:var(--primary);padding:8px 12px;border-radius:8px;font-weight:700;font-size:12px}
+.btn-edit:hover{background:#bfdbfe}
+.auth-links{display:flex;justify-content:space-between;margin-top:18px;font-size:13px}
+.link{color:var(--primary);font-weight:700;cursor:pointer}
+.link:hover{text-decoration:underline}
+.demo-pills{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 6px}
+.demo-pill{font-size:11px;font-weight:600;padding:5px 10px;border-radius:20px;background:#f1f5f9;color:#475569;border:1px solid #e2e8f0;cursor:pointer}
+.demo-pill:hover{background:var(--primary-light);color:var(--primary);border-color:var(--primary)}
+
+/* ================= APP LAYOUT ================= */
+header{
+  height:72px;
+  background:#fff;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  padding:0 28px;
+  gap:25px;
+  position:sticky;
+  top:0;
+  z-index:30;
+}
+.search{flex:1;max-width:480px;position:relative}
+.search input{
+  width:100%;
+  padding:11px 16px 11px 38px;
+  border:1.5px solid var(--line);
+  border-radius:30px;
+  background:#f8fafc;
+  font-size:13px;
+  outline:none;
+  transition:all .2s ease;
+}
+.search input:focus{background:#fff;border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-glow)}
+.search-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:14px;pointer-events:none}
+.userbox{margin-left:auto;display:flex;align-items:center;gap:12px}
+.avatar{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#2563eb,#4f46e5);
+  color:#fff;
+  display:grid;
+  place-items:center;
+  font-weight:800;
+  font-size:16px;
+  box-shadow:0 2px 8px var(--primary-glow);
+}
+.layout{display:flex;min-height:calc(100vh - 72px)}
+.sidebar{
+  width:250px;
+  background:#fff;
+  border-right:1px solid var(--line);
+  padding:20px 14px;
+  display:flex;
+  flex-direction:column;
+  flex-shrink:0;
+}
+.sidebar-section-title{
+  font-size:11px;
+  font-weight:800;
+  color:#94a3b8;
+  text-transform:uppercase;
+  letter-spacing:0.8px;
+  padding:8px 12px;
+  margin-top:10px;
+}
+.navbtn{
+  width:100%;
+  text-align:left;
+  background:transparent;
+  padding:12px 14px;
+  border-radius:12px;
+  margin:2px 0;
+  font-weight:700;
+  font-size:14px;
+  color:#475569;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.navbtn:hover{background:var(--primary-light);color:var(--primary)}
+.navbtn.active{background:var(--primary);color:#fff;box-shadow:0 4px 12px var(--primary-glow)}
+main{flex:1;padding:30px;min-width:0}
+
+/* ================= ADMIN SIDEBAR (DARK THEME) ================= */
+#adminApp .sidebar{
+  background:#0f172a;
+  border-right:1px solid #1e293b;
+}
+#adminApp .sidebar-section-title{color:#64748b}
+#adminApp .navbtn{color:#cbd5e1}
+#adminApp .navbtn:hover{background:#1e293b;color:#fff}
+#adminApp .navbtn.active{background:var(--primary);color:#fff}
+#adminApp header{background:#0f172a;border-bottom:1px solid #1e293b;color:#fff}
+#adminApp .logo{color:#fff}
+#adminApp .admin-badge{
+  font-size:11px;
+  font-weight:800;
+  background:#1e293b;
+  color:#38bdf8;
+  padding:3px 8px;
+  border-radius:6px;
+  border:1px solid #334155;
+}
+
+/* ================= HERO & TICKER ================= */
+.hero{
+  background:linear-gradient(135deg,#1d4ed8 0%,#2563eb 50%,#3b82f6 100%);
+  color:white;
+  border-radius:24px;
+  padding:32px;
+  margin-bottom:26px;
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 12px 30px -10px rgba(37,99,235,0.4);
+}
+.hero h1{font-size:clamp(24px,3.5vw,36px);font-weight:800;margin:6px 0 8px;letter-spacing:-0.5px}
+.hero p{opacity:.92;font-size:15px;max-width:600px}
+.ticker-wrap{
+  margin-top:20px;
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,0.25);
+  padding:10px 16px;
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  overflow:hidden;
+}
+.ticker-badge{
+  background:#fff;
+  color:var(--primary);
+  font-size:11px;
+  font-weight:800;
+  padding:3px 8px;
+  border-radius:6px;
+  text-transform:uppercase;
+  flex-shrink:0;
+}
+.ticker{flex:1;white-space:nowrap;overflow:hidden}
+.ticker span{display:inline-block;animation:scroll 24s linear infinite;font-weight:600;font-size:13px}
+@keyframes scroll{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+
+/* ================= CARDS & GRIDS ================= */
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;margin:32px 0 16px}
+.section-head h2{font-size:22px;font-weight:800;letter-spacing:-0.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.card{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 4px 20px rgba(15,23,42,0.04);
+  transition:all .25s ease;
+  display:flex;
+  flex-direction:column;
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(15,23,42,0.08);border-color:#cbd5e1}
+.thumb{
+  height:150px;
+  background:linear-gradient(135deg,#eff6ff,#dbeafe);
+  display:grid;
+  place-items:center;
+  font-size:48px;
+  position:relative;
+}
+.thumb-badge{
+  position:absolute;
+  top:12px;
+  left:12px;
+  background:rgba(255,255,255,0.9);
+  backdrop-filter:blur(4px);
+  padding:4px 10px;
+  border-radius:20px;
+  font-size:11px;
+  font-weight:800;
+  color:var(--primary);
+}
+.card-body{padding:18px;flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.card h3{font-size:17px;font-weight:700;margin-bottom:6px;line-height:1.3}
+.muted{color:var(--muted);font-size:13px}
+.price-box{margin:12px 0 4px}
+.price{font-weight:900;font-size:22px;color:var(--dark)}
+.mrp{text-decoration:line-through;color:#94a3b8;font-size:14px;margin-left:8px;font-weight:500}
+.discount-tag{font-size:11px;font-weight:800;color:var(--green);background:var(--green-bg);padding:2px 6px;border-radius:4px;margin-left:6px}
+.actions{display:flex;gap:8px;margin-top:14px}
+.actions button{flex:1}
+.progress{height:8px;background:#e2e8f0;border-radius:10px;overflow:hidden;margin:12px 0 6px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#4f46e5);border-radius:10px}
+
+/* ================= STATS & ADMIN COMPONENTS ================= */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:24px}
+.stat{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:20px;
+  box-shadow:0 4px 15px rgba(15,23,42,0.03);
+}
+.stat-icon{font-size:26px;margin-bottom:8px}
+.stat span{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px}
+.stat b{font-size:30px;font-weight:900;display:block;margin-top:4px;color:var(--dark)}
+.admin-table-wrap{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 4px 20px rgba(15,23,42,0.03);
+}
+.admin-table{width:100%;border-collapse:collapse}
+.admin-table th,.admin-table td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line);font-size:13px}
+.admin-table th{background:#f8fafc;font-weight:800;color:#475569;text-transform:uppercase;font-size:11px;letter-spacing:0.6px}
+.admin-table tr:hover td{background:#f8fafc}
+.badge{
+  display:inline-block;
+  padding:4px 10px;
+  border-radius:20px;
+  font-weight:800;
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:0.5px;
+}
+.badge-active{background:var(--green-bg);color:#166534}
+.badge-pending{background:var(--amber-bg);color:#92400e}
+.badge-delivered{background:var(--green-bg);color:#166534}
+.badge-cancelled{background:var(--red-bg);color:#991b1b}
+.badge-processing{background:var(--primary-light);color:var(--primary)}
+
+/* ================= FORMS & TABS ================= */
+.form-card{
+  background:#fff;
+  border:1px solid var(--line);
+  padding:28px;
+  border-radius:20px;
+  max-width:860px;
+  box-shadow:0 4px 20px rgba(15,23,42,0.03);
+}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px}
+.full{grid-column:1/-1}
+.order-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.order-tab{
+  padding:9px 16px;
+  border:1px solid var(--line);
+  background:#fff;
+  border-radius:10px;
+  font-size:13px;
+  font-weight:700;
+  color:#64748b;
+  cursor:pointer;
+  transition:all .2s ease;
+}
+.order-tab:hover{background:#f1f5f9;color:var(--dark)}
+.order-tab.active{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 2px 8px var(--primary-glow)}
+.announcement-item{
+  background:#fff;
+  border:1px solid var(--line);
+  padding:16px 20px;
+  border-radius:14px;
+  margin-bottom:10px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
+
+/* ================= MODAL & TOAST ================= */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(15,23,42,0.6);
+  backdrop-filter:blur(4px);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  z-index:100;
+}
+.modal.show{display:flex}
+.modal-card{
+  background:#fff;
+  width:min(560px,100%);
+  max-height:90vh;
+  overflow-y:auto;
+  border-radius:22px;
+  padding:28px;
+  box-shadow:0 25px 60px rgba(0,0,0,0.25);
+  animation:modalSlide .25s ease-out;
+}
+@keyframes modalSlide{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.modal-head h2{font-size:20px;font-weight:800}
+.close{
+  background:#f1f5f9;
+  color:#64748b;
+  border-radius:50%;
+  width:34px;
+  height:34px;
+  display:grid;
+  place-items:center;
+  font-weight:800;
+  font-size:16px;
+}
+.close:hover{background:#e2e8f0;color:var(--dark)}
+#toast{
+  position:fixed;
+  right:24px;
+  bottom:24px;
+  background:#0f172a;
+  color:#fff;
+  padding:14px 20px;
+  border-radius:14px;
+  font-size:13px;
+  font-weight:700;
+  box-shadow:0 10px 30px rgba(0,0,0,0.25);
+  display:none;
+  z-index:200;
+  border-left:4px solid var(--primary);
+  animation:toastPop .2s ease-out;
+}
+@keyframes toastPop{from{transform:scale(0.9);opacity:0}to{transform:scale(1);opacity:1}}
+
+/* ================= FOOTER & MOBILE ================= */
+footer{text-align:center;color:var(--muted);font-size:13px;padding:36px 20px 20px}
+.bottom{display:none}
+.page{display:none}
+.page.active{display:block}
+
+@media(max-width:860px){
+  header{padding:0 16px;gap:12px}
+  .search{display:none}
+  .sidebar{display:none}
+  main{padding:18px;padding-bottom:96px}
+  .bottom{
+    display:flex;
+    position:fixed;
+    bottom:0;
+    left:0;
+    right:0;
+    background:#fff;
+    border-top:1px solid var(--line);
+    z-index:40;
+    justify-content:space-around;
+    padding:8px 6px;
+    box-shadow:0 -4px 15px rgba(0,0,0,0.04);
+  }
+  .bottom button{
+    background:none;
+    color:#64748b;
+    font-size:11px;
+    font-weight:800;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:2px;
+    padding:4px 8px;
+    border-radius:8px;
+  }
+  .bottom button.active{color:var(--primary);background:var(--primary-light)}
+  .form-grid{grid-template-columns:1fr}
+  .admin-table-wrap{display:block;overflow-x:auto}
+  .hero{padding:22px}
+  .userbox span{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= LOGIN / AUTH SCREEN ================= -->
+<section id="loginScreen" class="screen auth">
+  <div class="auth-card">
+    <div class="logo">
+      <span>🚀</span> PROJECT WALA
+    </div>
+    <div class="tag">Education & Student Store • Powered by Anand Varma</div>
+    
+    <h2 style="font-size:22px;font-weight:800;margin-bottom:4px">Welcome Back 👋</h2>
+    <p class="muted" style="margin-bottom:18px">Login to access your courses, classroom videos & store.</p>
+
+    <!-- Quick Demo Accounts -->
+    <div style="margin-bottom:14px">
+      <span style="font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase">Quick Demo Credentials:</span>
+      <div class="demo-pills">
+        <span class="demo-pill" onclick="fillLogin('student01','123456')">👨🎓 Student (student01)</span>
+        <span class="demo-pill" onclick="fillLogin('rahul10','password123')">🎓 Rahul (Class 10)</span>
+        <span class="demo-pill" onclick="fillLogin('ANAND','anand@varma')" style="background:#fee2e2;color:#dc2626;border-color:#fca5a5">🔑 Admin (ANAND)</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Username or Email</label>
+      <input id="loginUser" placeholder="Enter username (e.g. student01 or ANAND)">
+    </div>
+    <div class="field">
+      <label>Password</label>
+      <input id="loginPass" type="password" placeholder="Enter password (e.g. 123456 or anand@varma)">
+    </div>
+
+    <button class="primary" onclick="login()" style="margin-top:6px">
+      <span>Login to Platform</span> →
+    </button>
+
+    <div class="auth-links">
+      <span class="link" onclick="openForgot()">Forgot Password?</span>
+      <span class="link" onclick="openRegister()">Create Student Account</span>
+    </div>
+
+    <div style="margin-top:24px;padding-top:16px;border-top:1px solid #e2e8f0;text-align:center">
+      <p class="muted" style="font-size:12px">
+        Guide Classes • Contact Anand Varma for admissions
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= USER MODE APP ================= -->
+<section id="userApp" class="screen hidden">
+  <header>
+    <div class="logo">
+      <span>🚀</span> PROJECT WALA
+    </div>
+    <div class="search">
+      <span class="search-icon">🔍</span>
+      <input id="userSearchInput" placeholder="Search courses, products, materials..." oninput="searchAll(this.value)">
+    </div>
+    <div class="userbox">
+      <button class="secondary" onclick="openCart()" style="position:relative">
+        🛒 Cart <span id="headerCartBadge" style="background:var(--primary);color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin-left:4px">0</span>
+      </button>
+      <span id="headerName" style="font-weight:700;font-size:14px">Student</span>
+      <div class="avatar" id="avatar">S</div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-section-title">Navigation</div>
+      <button class="navbtn active" onclick="showPage('home',this)"><span>🏠</span> Home</button>
+      <button class="navbtn" onclick="showPage('courses',this)"><span>📚</span> My Courses</button>
+      <button class="navbtn" onclick="showPage('buy',this)"><span>🛒</span> Buy & Store</button>
+      <button class="navbtn" onclick="showPage('contact',this)"><span>☎</span> Contact & Help</button>
+      <button class="navbtn" onclick="showPage('profile',this)"><span>👤</span> My Profile</button>
+      
+      <div class="sidebar-section-title" style="margin-top:auto">Session</div>
+      <button class="navbtn" onclick="logout()" style="color:#dc2626"><span>↪</span> Logout</button>
+    </aside>
+
+    <!-- User Main Content Pages -->
+    <main>
+      <!-- HOME PAGE -->
+      <div id="home" class="page active">
+        <div class="hero">
+          <div style="font-size:13px;font-weight:800;color:#bfdbfe;text-transform:uppercase;letter-spacing:1px">Guide Classes Online Platform</div>
+          <h1>Welcome, <span id="welcomeName">Student</span> 👋</h1>
+          <p>Your complete science & technical learning hub. Watch video lessons, download study kits, and excel in your exams.</p>
+          
+          <div class="ticker-wrap">
+            <span class="ticker-badge">Notice</span>
+            <div class="ticker">
+              <span id="tickerContent">💡 Believe in yourself and keep learning • New Science classes are available • Keep growing every day 🚀</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <div>
+            <h2>Featured Courses & Batches</h2>
+            <p class="muted">Master your syllabus with comprehensive video classes</p>
+          </div>
+          <button class="secondary" onclick="showPage('courses')">View All Courses →</button>
+        </div>
+        <div id="courseGrid" class="grid"></div>
+
+        <div class="section-head" style="margin-top:40px">
+          <div>
+            <h2>Popular Products & Study Kits</h2>
+            <p class="muted">Electronics kits, robotics projects & study material</p>
+          </div>
+          <button class="secondary" onclick="showPage('buy')">Visit Store →</button>
+        </div>
+        <div id="productGridHome" class="grid"></div>
+      </div>
+
+      <!-- MY COURSES PAGE -->
+      <div id="courses" class="page">
+        <div class="section-head">
+          <div>
+            <h2>My Enrolled Courses</h2>
+            <p class="muted">Access video lectures, syllabus modules and test prep</p>
+          </div>
+        </div>
+        <div id="myCourseGrid" class="grid"></div>
+      </div>
+
+      <!-- BUY / STORE PAGE -->
+      <div id="buy" class="page">
+        <div class="section-head">
+          <div>
+            <h2>PROJECT WALA Store</h2>
+            <p class="muted">Official kits, components, books and project materials</p>
+          </div>
+          <button class="primary" onclick="openCart()" style="width:auto">
+            🛒 View Cart (<span id="cartCount">0</span> items)
+          </button>
+        </div>
+
+        <!-- Store Category Filters -->
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px">
+          <button class="order-tab active" onclick="filterProducts('All',this)">All Items</button>
+          <button class="order-tab" onclick="filterProducts('Electronics',this)">Electronics</button>
+          <button class="order-tab" onclick="filterProducts('Robotics',this)">Robotics</button>
+          <button class="order-tab" onclick="filterProducts('Study Material',this)">Study Material</button>
+          <button class="order-tab" onclick="filterProducts('Projects',this)">Project Kits</button>
+        </div>
+
+        <div id="productGrid" class="grid"></div>
+      </div>
+
+      <!-- CONTACT PAGE -->
+      <div id="contact" class="page">
+        <div class="form-card">
+          <h2>Contact PROJECT WALA & Guide Classes</h2>
+          <p class="muted" style="margin:6px 0 24px">Get direct support from Anand Varma for courses, technical kits, and offline tuition batches.</p>
+          
+          <div style="background:#dcfce7;border:1px solid #86efac;padding:18px;border-radius:14px;margin-bottom:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+            <div>
+              <b style="color:#166534;font-size:15px">💬 WhatsApp Instant Support</b>
+              <p style="color:#15803d;font-size:13px;margin-top:2px">Directly connect with faculty on WhatsApp</p>
+            </div>
+            <button class="primary" onclick="whatsapp('Hello Anand Sir, I need assistance with PROJECT WALA / Guide Classes.')" style="width:auto;background:#16a34a">
+              Open WhatsApp Chat
+            </button>
+          </div>
+
+          <div class="field">
+            <label>Your Message / Inquiry</label>
+            <textarea id="contactMsg" rows="5" placeholder="Write your inquiry or question here..."></textarea>
+          </div>
+          <button class="primary" onclick="sendCustomContact()">Send Inquiry via WhatsApp</button>
+        </div>
+      </div>
+
+      <!-- PROFILE PAGE -->
+      <div id="profile" class="page">
+        <div class="form-card">
+          <h2>My Student Profile</h2>
+          <p class="muted" style="margin:6px 0 20px">Review and update your personal details and contact records.</p>
+          
+          <div class="form-grid">
+            <div class="field">
+              <label>Full Name</label>
+              <input id="profileName" value="Student User">
+            </div>
+            <div class="field">
+              <label>Username</label>
+              <input id="profileUser" value="student01" disabled style="background:#f1f5f9">
+            </div>
+            <div class="field">
+              <label>Email Address</label>
+              <input id="profileEmail" value="student@example.com">
+            </div>
+            <div class="field">
+              <label>Phone Number</label>
+              <input id="profilePhone" value="+91 98765 43210">
+            </div>
+            <div class="field">
+              <label>Standard / Class</label>
+              <select id="profileStd">
+                <option value="9th">Class 9th</option>
+                <option value="10th" selected>Class 10th</option>
+                <option value="11th">Class 11th (PCM/PCB)</option>
+                <option value="12th">Class 12th (PCM/PCB)</option>
+                <option value="NEET/JEE">NEET / JEE Preparation</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>School Name</label>
+              <input id="profileSchool" value="Guide Classes High School">
+            </div>
+          </div>
+          
+          <button class="primary" onclick="saveProfile()" style="margin-top:16px;width:auto">Save Profile Changes</button>
+        </div>
+      </div>
+
+      <footer>
+        PROJECT WALA • Educational & Store Platform • Powered by Anand Varma • Guide Classes
+      </footer>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom">
+    <button class="active" onclick="mobilePage('home',this)"><span>🏠</span>Home</button>
+    <button onclick="mobilePage('courses',this)"><span>📚</span>Courses</button>
+    <button onclick="mobilePage('buy',this)"><span>🛒</span>Buy</button>
+    <button onclick="mobilePage('contact',this)"><span>☎</span>Contact</button>
+    <button onclick="mobilePage('profile',this)"><span>👤</span>Profile</button>
+  </nav>
+</section>
+
+
+<!-- ================= ADMIN MODE APP ================= -->
+<section id="adminApp" class="screen hidden">
+  <header>
+    <div class="logo">
+      <span>⚙️</span> PROJECT WALA <span class="admin-badge">ADMIN</span>
+    </div>
+    <div class="userbox">
+      <span style="font-weight:700">👤 ANAND VARMA</span>
+      <button class="secondary" onclick="showUserMode()" style="background:#1e293b;color:#38bdf8">
+        👁 View Student App
+      </button>
+      <button class="btn-danger" onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- Admin Dark Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-section-title">ADMIN CONTROLS</div>
+      <button class="navbtn active" onclick="adminPage('dash',this)"><span>📊</span> Dashboard</button>
+      <button class="navbtn" onclick="adminPage('students',this)"><span>👨🎓</span> Students</button>
+      <button class="navbtn" onclick="adminPage('addStudent',this)"><span>➕</span> Add Student</button>
+      <button class="navbtn" onclick="adminPage('video',this)"><span>🎥</span> Course Videos</button>
+      <button class="navbtn" onclick="adminPage('coursesAdmin',this)"><span>📚</span> Courses</button>
+      <button class="navbtn" onclick="adminPage('productsAdmin',this)"><span>📦</span> Products</button>
+      <button class="navbtn" onclick="adminPage('addProduct',this)"><span>➕</span> Add Product</button>
+      <button class="navbtn" onclick="adminPage('orders',this)"><span>🧾</span> Orders</button>
+      <button class="navbtn" onclick="adminPage('customers',this)"><span>👥</span> Customers</button>
+      <button class="navbtn" onclick="adminPage('announcements',this)"><span>📢</span> Announcements</button>
+      
+      <div class="sidebar-section-title" style="margin-top:auto">System</div>
+      <button class="navbtn" onclick="logout()" style="color:#ef4444"><span>↪</span> Logout</button>
+    </aside>
+
+    <!-- Admin Main Content -->
+    <main>
+      <!-- DASHBOARD -->
+      <div id="dash" class="page active">
+        <div class="hero" style="background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);border:1px solid #334155">
+          <div style="font-size:12px;font-weight:800;color:#38bdf8;text-transform:uppercase;letter-spacing:1px">Master Control Room</div>
+          <h1>Admin Dashboard 📊</h1>
+          <p>Manage all registered students, educational course videos, store products, and customer orders in one place.</p>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-icon">👨🎓</div>
+            <span>Total Students</span>
+            <b id="statStudents">3</b>
+          </div>
+          <div class="stat">
+            <div class="stat-icon">📚</div>
+            <span>Total Courses</span>
+            <b id="statCourses">3</b>
+          </div>
+          <div class="stat">
+            <div class="stat-icon">🎥</div>
+            <span>Total Videos</span>
+            <b id="statVideos">58</b>
+          </div>
+          <div class="stat">
+            <div class="stat-icon">📦</div>
+            <span>Store Products</span>
+            <b id="statProducts">4</b>
+          </div>
+          <div class="stat">
+            <div class="stat-icon">⏳</div>
+            <span>Pending Orders</span>
+            <b id="statPendingOrders">1</b>
+          </div>
+          <div class="stat">
+            <div class="stat-icon">✅</div>
+            <span>Delivered Orders</span>
+            <b id="statDeliveredOrders">1</b>
+          </div>
+        </div>
+      </div>
+
+      <!-- STUDENTS LIST -->
+      <div id="students" class="page">
+        <div class="section-head">
+          <div>
+            <h2>Registered Students</h2>
+            <p class="muted">Manage student records, batch assignments and credentials</p>
+          </div>
+          <button class="primary" onclick="adminPage('addStudent')" style="width:auto">+ Add New Student</button>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Student Name</th>
+                <th>Father Name</th>
+                <th>Standard</th>
+                <th>School</th>
+                <th>Tuition Roll</th>
+                <th>Course</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="studentRows"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ADD STUDENT FORM -->
+      <div id="addStudent" class="page">
+        <div class="form-card">
+          <h2>Add New Student</h2>
+          <p class="muted" style="margin:4px 0 20px">Register a student and generate their login credentials.</p>
+          
+          <div class="form-grid">
+            <div class="field">
+              <label>Student Full Name *</label>
+              <input id="sName" placeholder="e.g. Aarav Sharma">
+            </div>
+            <div class="field">
+              <label>Father's Name *</label>
+              <input id="sFather" placeholder="Father name">
+            </div>
+            <div class="field">
+              <label>Mother's Name</label>
+              <input id="sMother" placeholder="Mother name">
+            </div>
+            <div class="field">
+              <label>Standard / Class *</label>
+              <select id="sStd">
+                <option value="8th">Class 8th</option>
+                <option value="9th">Class 9th</option>
+                <option value="10th" selected>Class 10th</option>
+                <option value="11th">Class 11th</option>
+                <option value="12th">Class 12th</option>
+                <option value="NEET">NEET Prep</option>
+                <option value="JEE">JEE Prep</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>School Name *</label>
+              <input id="sSchool" placeholder="School name">
+            </div>
+            <div class="field">
+              <label>Tuition Roll No. *</label>
+              <input id="sRoll" placeholder="e.g. PW-101">
+            </div>
+            <div class="field">
+              <label>Additional Phone Number (Optional)</label>
+              <input id="sPhone" placeholder="Alternate contact">
+            </div>
+            <div class="field">
+              <label>Enrolled Course Batch *</label>
+              <select id="sCourse">
+                <option value="Science Master Course">Science Master Course</option>
+                <option value="Physics Foundation">Physics Foundation</option>
+                <option value="Chemistry Basics">Chemistry Basics</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Login Username *</label>
+              <input id="sUser" placeholder="Create username (e.g. aarav10)">
+            </div>
+            <div class="field">
+              <label>Login Password *</label>
+              <input id="sPass" type="password" placeholder="Create password">
+            </div>
+          </div>
+          
+          <button class="primary" onclick="addStudent()" style="margin-top:16px">Add Student Account</button>
+        </div>
+      </div>
+
+      <!-- ADD COURSE VIDEO -->
+      <div id="video" class="page">
+        <div class="form-card">
+          <h2>Add Course Video Lesson</h2>
+          <p class="muted" style="margin:4px 0 20px">Add educational Google Video or classroom lectures to course modules.</p>
+          
+          <div class="field">
+            <label>Select Course *</label>
+            <select id="vCourse">
+              <option value="0">Science Master Course</option>
+              <option value="1">Physics Foundation</option>
+              <option value="2">Chemistry Basics</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Video Lesson Title *</label>
+            <input id="vTitle" placeholder="e.g. Chapter 1 - Chemical Reactions & Equations">
+          </div>
+          <div class="field">
+            <label>Google Video Link / Drive URL *</label>
+            <input id="vLink" placeholder="Paste Google video / drive link">
+          </div>
+          <div class="field">
+            <label>Teacher / Instructor Name</label>
+            <input id="vTeacher" placeholder="e.g. Anand Varma">
+          </div>
+          <div class="field">
+            <label>Lesson Description & Key Topics</label>
+            <textarea id="vDesc" rows="4" placeholder="Summary of topics covered in this lesson..."></textarea>
+          </div>
+          
+          <button class="primary" onclick="addCourseVideo()">Add Video Lesson</button>
+        </div>
+      </div>
+
+      <!-- COURSES MANAGEMENT -->
+      <div id="coursesAdmin" class="page">
+        <div class="section-head">
+          <div>
+            <h2>Courses Management</h2>
+            <p class="muted">Manage all active subject batches and teachers</p>
+          </div>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Course</th>
+                <th>Teacher</th>
+                <th>Subject</th>
+                <th>Videos Count</th>
+                <th>Students Enrolled</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="courseAdminRows"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- PRODUCTS MANAGEMENT -->
+      <div id="productsAdmin" class="page">
+        <div class="section-head">
+          <div>
+            <h2>Products Management</h2>
+            <p class="muted">Manage store inventory, prices, GST and stock</p>
+          </div>
+          <button class="primary" onclick="adminPage('addProduct')" style="width:auto">+ Add Product</button>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Category</th>
+                <th>Selling Price</th>
+                <th>MRP</th>
+                <th>GST %</th>
+                <th>Stock</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="productAdminRows"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ADD PRODUCT FORM -->
+      <div id="addProduct" class="page">
+        <div class="form-card">
+          <h2>Add Store Product</h2>
+          <p class="muted" style="margin:4px 0 20px">Add a new kit, book or component to the PROJECT WALA store.</p>
+          
+          <div class="form-grid">
+            <div class="field">
+              <label>Product Name *</label>
+              <input id="pName" placeholder="e.g. Sensor Learning Kit">
+            </div>
+            <div class="field">
+              <label>Google Drive Resource Link</label>
+              <input id="pDrive" placeholder="Link to project manual / schematics">
+            </div>
+            <div class="field">
+              <label>GST Percentage (%)</label>
+              <input id="pGst" type="number" value="18">
+            </div>
+            <div class="field">
+              <label>Additional Tax (%)</label>
+              <input id="pTax" type="number" value="0">
+            </div>
+            <div class="field">
+              <label>Selling Price (₹) *</label>
+              <input id="pPrice" type="number" placeholder="999">
+            </div>
+            <div class="field">
+              <label>MRP (₹) *</label>
+              <input id="pMrp" type="number" placeholder="1499">
+            </div>
+            <div class="field">
+              <label>Category</label>
+              <select id="pCategory">
+                <option value="Electronics">Electronics</option>
+                <option value="Robotics">Robotics</option>
+                <option value="Study Material">Study Material</option>
+                <option value="Projects">Projects</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Stock Quantity</label>
+              <input id="pStock" type="number" value="25">
+            </div>
+            <div class="field full">
+              <label>Product Description</label>
+              <textarea id="pDesc" rows="4" placeholder="Detailed product specifications, contents and learning outcomes..."></textarea>
+            </div>
+          </div>
+          
+          <button class="primary" onclick="addProduct()" style="margin-top:10px">Save and Publish Product</button>
+        </div>
+      </div>
+
+      <!-- ORDERS MANAGEMENT -->
+      <div id="orders" class="page">
+        <div class="section-head">
+          <div>
+            <h2>Customer Orders</h2>
+            <p class="muted">Track orders and update fulfillment status</p>
+          </div>
+        </div>
+
+        <div class="order-tabs">
+          <button class="order-tab active" onclick="filterOrders('All',this)">All Orders</button>
+          <button class="order-tab" onclick="filterOrders('Pending',this)">Pending</button>
+          <button class="order-tab" onclick="filterOrders('Confirmed',this)">Confirmed</button>
+          <button class="order-tab" onclick="filterOrders('Processing',this)">Processing</button>
+          <button class="order-tab" onclick="filterOrders('Out for Delivery',this)">Out for Delivery</button>
+          <button class="order-tab" onclick="filterOrders('Delivered',this)">Delivered</button>
+          <button class="order-tab" onclick="filterOrders('Cancelled',this)">Cancelled</button>
+        </div>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Products</th>
+                <th>Total Amount</th>
+                <th>Order Date</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="orderRows"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- CUSTOMERS DIRECTORY -->
+      <div id="customers" class="page">
+        <div class="section-head">
+          <div>
+            <h2>Customers Directory</h2>
+            <p class="muted">All registered students and store purchasers</p>
+          </div>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Customer Name</th>
+                <th>Phone Number</th>
+                <th>Email Address</th>
+                <th>Total Orders</th>
+                <th>Total Purchase</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="customerRows"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ANNOUNCEMENTS & THOUGHTS -->
+      <div id="announcements" class="page">
+        <div class="section-head">
+          <div>
+            <h2>Announcements & Thoughts Manager</h2>
+            <p class="muted">Manage the scrolling motivational ticker on student home screens</p>
+          </div>
+        </div>
+
+        <div class="form-card" style="margin-bottom:24px">
+          <div class="field">
+            <label>New Motivational Thought / Urgent Announcement</label>
+            <textarea id="announcementInput" rows="3" placeholder="e.g. 🎯 Class 10 Science Model Test Papers uploaded! Revision lecture starts at 6 PM."></textarea>
+          </div>
+          <button class="primary" onclick="addAnnouncement()">Add Announcement to Live Ticker</button>
+        </div>
+
+        <h3 style="font-size:16px;font-weight:800;margin-bottom:12px">Active Announcements</h3>
+        <div id="announcementList"></div>
+      </div>
+
+      <footer>
+        PROJECT WALA • Admin Management Console • Powered by Anand Varma
+      </footer>
+    </main>
+  </div>
+</section>
+
+<!-- ================= MODAL & TOAST ================= -->
+<div id="modal" class="modal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 id="modalTitle">Modal</h2>
+      <button class="close" onclick="closeModal()">✕</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<!-- ================= JAVASCRIPT LOGIC ================= -->
+<script>
+// --- INITIAL DATA & LOCALSTORAGE PERSISTENCE ---
+const DEFAULT_COURSES = [
+  { id: 'c1', name: "Science Master Course", teacher: "Anand Sir • Guide Classes", subject: "Science", emoji: "🔬", progress: 65, videos: 24, students: 82, lessons: ["1. Chemical Reactions & Equations", "2. Acids, Bases & Salts", "3. Metals & Non-Metals", "4. Carbon & Compounds", "5. Life Processes", "6. Control & Coordination"] },
+  { id: 'c2', name: "Physics Foundation", teacher: "Anand Varma", subject: "Physics", emoji: "⚡", progress: 40, videos: 18, students: 46, lessons: ["1. Light - Reflection & Refraction", "2. Human Eye & Colorful World", "3. Electricity", "4. Magnetic Effects of Electric Current"] },
+  { id: 'c3', name: "Chemistry Basics", teacher: "Guide Classes Faculty", subject: "Chemistry", emoji: "🧪", progress: 80, videos: 16, students: 54, lessons: ["1. Structure of Atom", "2. Periodic Classification", "3. Chemical Bonding", "4. States of Matter"] }
+];
+
+const DEFAULT_PRODUCTS = [
+  { id: 'p1', name: "Arduino Robotics Kit", price: 1499, mrp: 1999, emoji: "🤖", category: "Robotics", stock: 20, gst: 18, drive: "https://drive.google.com", desc: "Complete DIY beginner Arduino robotics starter kit with sensors, motors, and guided code manuals." },
+  { id: 'p2', name: "Science Complete Study Material", price: 499, mrp: 699, emoji: "📚", category: "Study Material", stock: 50, gst: 0, drive: "https://drive.google.com", desc: "Handwritten notes, solved exemplar numericals, and chapter-wise question banks for Class 10 & 12." },
+  { id: 'p3', name: "PROJECT WALA Electronics Kit", price: 999, mrp: 1299, emoji: "🔧", category: "Electronics", stock: 15, gst: 18, drive: "https://drive.google.com", desc: "Breadboard, ICs, resistors, LEDs, capacitor components, and 20+ hands-on practical circuit experiments." },
+  { id: 'p4', name: "Smart Home Automation Project Kit", price: 1799, mrp: 2499, emoji: "🏠", category: "Projects", stock: 8, gst: 18, drive: "https://drive.google.com", desc: "IoT ESP8266 based home automation system with relay module and smartphone Bluetooth/Wi-Fi control." }
+];
+
+const DEFAULT_STUDENTS = [
+  { name: "Aarav Sharma", father: "Rajesh Sharma", mother: "Sunita Sharma", std: "10th", school: "St. Xavier High School", roll: "PW-101", phone: "9876543210", course: "Science Master Course", status: "Active", username: "aarav10" },
+  { name: "Priya Patil", father: "Mahesh Patil", mother: "Rekha Patil", std: "9th", school: "City Model School", roll: "PW-102", phone: "9876543211", course: "Science Master Course", status: "Active", username: "priya09" },
+  { name: "Rohan Verma", father: "Anand Verma", mother: "Anita Verma", std: "10th", school: "National Academy", roll: "PW-103", phone: "9876543212", course: "Physics Foundation", status: "Active", username: "rohan10" }
+];
+
+const DEFAULT_ORDERS = [
+  { id: "#PW1001", customer: "Rahul Sharma", phone: "+91 98765 11111", product: "Arduino Robotics Kit", amount: 1499, date: "18 Aug 2026", status: "Pending" },
+  { id: "#PW1002", customer: "Neha Patil", phone: "+91 98765 22222", product: "Science Study Material", amount: 499, date: "17 Aug 2026", status: "Delivered" }
+];
+
+const DEFAULT_CUSTOMERS = [
+  { name: "Rahul Sharma", phone: "+91 98765 11111", email: "rahul@gmail.com", orders: 4, purchase: "₹5,200", status: "Active" },
+  { name: "Neha Patil", phone: "+91 98765 22222", email: "neha@gmail.com", orders: 2, purchase: "₹1,299", status: "Active" }
+];
+
+const DEFAULT_ANNOUNCEMENTS = [
+  "💡 Believe in yourself and keep learning.",
+  "New Science and Physics classes are now available on Guide Classes.",
+  "🚀 Project kits for science exhibition are now in stock with fast delivery!"
+];
+
+// Load from LocalStorage or seed defaults
+let courses = JSON.parse(localStorage.getItem('pw_courses')) || DEFAULT_COURSES;
+let products = JSON.parse(localStorage.getItem('pw_products')) || DEFAULT_PRODUCTS;
+let students = JSON.parse(localStorage.getItem('pw_students')) || DEFAULT_STUDENTS;
+let orders = JSON.parse(localStorage.getItem('pw_orders')) || DEFAULT_ORDERS;
+let customers = JSON.parse(localStorage.getItem('pw_customers')) || DEFAULT_CUSTOMERS;
+let announcements = JSON.parse(localStorage.getItem('pw_announcements')) || DEFAULT_ANNOUNCEMENTS;
+let cart = [];
+let currentUser = { name: "Student", username: "student01" };
+
+function saveState() {
+  localStorage.setItem('pw_courses', JSON.stringify(courses));
+  localStorage.setItem('pw_products', JSON.stringify(products));
+  localStorage.setItem('pw_students', JSON.stringify(students));
+  localStorage.setItem('pw_orders', JSON.stringify(orders));
+  localStorage.setItem('pw_customers', JSON.stringify(customers));
+  localStorage.setItem('pw_announcements', JSON.stringify(announcements));
+}
+
+function $(id) { return document.getElementById(id); }
+
+// --- AUTHENTICATION ---
+function fillLogin(u, p) {
+  $('loginUser').value = u;
+  $('loginPass').value = p;
+}
+
+function login() {
+  const u = $('loginUser').value.trim();
+  const p = $('loginPass').value.trim();
+
+  if (u === "ANAND" && p === "anand@varma") {
+    showAdminMode();
+    toast('Welcome Anand Sir to Admin Control Panel');
+    return;
+  }
+
+  if (u && p) {
+    currentUser = { name: u === "student01" ? "Student" : u, username: u };
+    setName(currentUser.name);
+    showUserMode();
+    toast('Logged in successfully as ' + currentUser.name);
+    return;
+  }
+
+  toast('Please enter your username and password');
+}
+
+function setName(n) {
+  $('headerName').textContent = n;
+  $('welcomeName').textContent = n;
+  $('avatar').textContent = (n[0] || 'S').toUpperCase();
+  $('profileName').value = n;
+}
+
+function logout() {
+  hide('userApp');
+  hide('adminApp');
+  show('loginScreen');
+  $('loginUser').value = '';
+  $('loginPass').value = '';
+  toast('Logged out successfully');
+}
+
+function showUserMode() {
+  hide('loginScreen');
+  hide('adminApp');
+  show('userApp');
+  renderCourses();
+  renderProducts();
+  updateTicker();
+}
+
+function showAdminMode() {
+  hide('loginScreen');
+  hide('userApp');
+  show('adminApp');
+  renderAdmin();
+}
+
+function show(id) { $(id).classList.remove('hidden'); }
+function hide(id) { $(id).classList.add('hidden'); }
+
+// --- FORGOT PASSWORD & REGISTRATION (WHATSAPP INTEGRATION) ---
+function openForgot() {
+  modal('Forgot Password', `
+    <p class="muted" style="margin-bottom:16px">Enter your username or phone number to send an automated recovery request to Guide Classes on WhatsApp.</p>
+    <div class="field"><label>Username / Phone Number</label><input id="forgotUser" placeholder="Enter username or phone"></div>
+    <button class="primary" onclick="recover()">Send Recovery Request via WhatsApp</button>
+  `);
+}
+
+function recover() {
+  const u = $('forgotUser').value.trim();
+  if (!u) return toast('Please enter your username');
+  whatsapp(`Hello Anand Sir, I forgot my PROJECT WALA password. My username/phone is ${u}. Please assist me with account recovery.`);
+  closeModal();
+}
+
+function openRegister() {
+  modal('Create Student Account', `
+    <p class="muted" style="margin-bottom:16px">Join Guide Classes tuition & online learning portal. Submit your details directly to Anand Varma.</p>
+    <div class="field"><label>Full Name</label><input id="rName" placeholder="e.g. Sahil Verma"></div>
+    <div class="field"><label>Phone Number</label><input id="rPhone" placeholder="10-digit mobile number"></div>
+    <div class="field"><label>Email Address</label><input id="rEmail" placeholder="e.g. sahil@gmail.com"></div>
+    <div class="field"><label>Standard / Class</label>
+      <select id="rStd">
+        <option>Class 9th</option>
+        <option>Class 10th</option>
+        <option>Class 11th</option>
+        <option>Class 12th</option>
+        <option>NEET / JEE</option>
+      </select>
+    </div>
+    <button class="primary" onclick="register()" style="margin-top:8px">Submit & Connect via WhatsApp</button>
+  `);
+}
+
+function register() {
+  const n = $('rName').value.trim();
+  const p = $('rPhone').value.trim();
+  const e = $('rEmail').value.trim();
+  const s = $('rStd').value;
+  if (!n || !p) return toast('Please fill in Name and Phone Number');
+
+  // Also add student to student list
+  students.push({
+    name: n,
+    father: "Parent of " + n,
+    mother: "-",
+    std: s,
+    school: "Registered via Web",
+    roll: "PW-" + (100 + students.length + 1),
+    phone: p,
+    course: "Science Master Course",
+    status: "Active",
+    username: n.toLowerCase().replace(/\s+/g, '') + '10'
+  });
+  saveState();
+
+  whatsapp(`Hi Anand Sir, my name is ${n}. My phone is ${p}, email is ${e}. Standard: ${s}. I would like to enroll in Guide Classes / PROJECT WALA.`);
+  closeModal();
+  toast('Student enrollment request sent!');
+}
+
+function whatsapp(msg) {
+  window.open('https://wa.me/919657060806?text=' + encodeURIComponent(msg), '_blank');
+}
+
+function sendCustomContact() {
+  const msg = $('contactMsg').value.trim() || 'Hello, I need help regarding PROJECT WALA courses & products.';
+  whatsapp(msg);
+}
+
+function saveProfile() {
+  const newName = $('profileName').value.trim() || 'Student';
+  setName(newName);
+  toast('Profile changes saved successfully!');
+}
+
+// --- NAVIGATION ---
+function showPage(id, btn) {
+  document.querySelectorAll('#userApp .page').forEach(x => x.classList.remove('active'));
+  $(id).classList.add('active');
+  document.querySelectorAll('#userApp .navbtn').forEach(x => x.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+}
+
+function mobilePage(id, btn) {
+  showPage(id, null);
+  document.querySelectorAll('.bottom button').forEach(x => x.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+}
+
+function adminPage(id, btn) {
+  document.querySelectorAll('#adminApp .page').forEach(x => x.classList.remove('active'));
+  $(id).classList.add('active');
+  document.querySelectorAll('#adminApp .navbtn').forEach(x => x.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderAdmin();
+}
+
+// --- RENDER USER COURSES & PRODUCTS ---
+function renderCourses() {
+  const html = courses.map((c, i) => `
+    <div class="card">
+      <div class="thumb">
+        <span>${c.emoji}</span>
+        <span class="thumb-badge">${c.subject}</span>
+      </div>
+      <div class="card-body">
+        <div>
+          <h3>${c.name}</h3>
+          <p class="muted">👨🏫 ${c.teacher}</p>
+          <div class="progress"><i style="width:${c.progress}%"></i></div>
+          <p class="muted" style="font-size:12px">${c.progress}% complete • ${c.videos} video lessons</p>
+        </div>
+        <div class="actions">
+          <button class="primary" onclick="courseDetails(${i})">View Lessons</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  $('courseGrid').innerHTML = html;
+  $('myCourseGrid').innerHTML = html;
+}
+
+function renderProducts(filterCat = 'All') {
+  const filtered = filterCat === 'All' ? products : products.filter(p => p.category === filterCat);
+  const html = filtered.map((p, i) => {
+    const origIndex = products.indexOf(p);
+    const discount = Math.round(((p.mrp - p.price) / p.mrp) * 100);
+    return `
+      <div class="card">
+        <div class="thumb">
+          <span>${p.emoji}</span>
+          <span class="thumb-badge">${p.category}</span>
+        </div>
+        <div class="card-body">
+          <div>
+            <h3>${p.name}</h3>
+            <p class="muted" style="font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${p.desc}</p>
+            <div class="price-box">
+              <span class="price">₹${p.price.toLocaleString()}</span>
+              <span class="mrp">₹${p.mrp.toLocaleString()}</span>
+              ${discount > 0 ? `<span class="discount-tag">${discount}% OFF</span>` : ''}
+            </div>
+            <p class="muted" style="font-size:11px">Stock: <b style="color:${p.stock > 5 ? '#16a34a' : '#dc2626'}">${p.stock} available</b></p>
+          </div>
+          <div class="actions">
+            <button class="secondary" onclick="addCart(${origIndex})">Add to Cart</button>
+            <button class="primary" onclick="productDetails(${origIndex})">Details</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  $('productGrid').innerHTML = html;
+  $('productGridHome').innerHTML = html;
+}
+
+function filterProducts(cat, btn) {
+  document.querySelectorAll('#buy .order-tab').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderProducts(cat);
+}
+
+// --- COURSE DETAILS MODAL & VIDEO PLAYER ---
+function courseDetails(i) {
+  const c = courses[i];
+  const lessonsHtml = (c.lessons || [
+    "1. Chapter Overview & Foundations",
+    "2. Core Concepts & Diagrams",
+    "3. Formulas & Solved Numericals",
+    "4. Board Exam Previous Year Questions"
+  ]).map((l, idx) => `
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;margin-bottom:8px">
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="background:#2563eb;color:#fff;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800">${idx+1}</span>
+        <b style="font-size:13px">${l}</b>
+      </div>
+      <button class="secondary" style="padding:6px 12px;font-size:11px" onclick="playLesson('${c.name} - ${l}')">▶ Watch</button>
+    </div>
+  `).join('');
+
+  modal(c.name, `
+    <p class="muted" style="margin-bottom:14px">Instructor: <b>${c.teacher}</b> • Subject: <b>${c.subject}</b></p>
+    <div style="background:#eff6ff;padding:14px;border-radius:12px;margin-bottom:18px;border:1px solid #bfdbfe">
+      <b style="color:#1d4ed8;font-size:13px">Syllabus & Video Lectures (${c.videos} Total Classes)</b>
+      <p class="muted" style="font-size:12px;margin-top:2px">Click any lesson below to start learning with Anand Sir.</p>
+    </div>
+    <div style="max-height:350px;overflow-y:auto">${lessonsHtml}</div>
+  `);
+}
+
+function playLesson(title) {
+  toast('Playing video lecture: ' + title);
+  modal('Video Classroom Player', `
+    <div style="background:#0f172a;color:#fff;border-radius:16px;padding:40px 20px;text-align:center;margin-bottom:16px">
+      <div style="font-size:48px;margin-bottom:10px">🎥</div>
+      <h3 style="font-size:18px">${title}</h3>
+      <p style="color:#94a3b8;font-size:13px;margin-top:6px">Streaming high definition video lesson via Google Video Server</p>
+      <div style="display:inline-block;background:#2563eb;color:#fff;padding:8px 16px;border-radius:20px;font-size:12px;font-weight:700;margin-top:16px">
+        ● Live Lecture HD 1080p
+      </div>
+    </div>
+    <button class="primary" onclick="closeModal()">Back to Lessons</button>
+  `);
+}
+
+// --- PRODUCT DETAILS & CART SYSTEM ---
+function productDetails(i) {
+  const p = products[i];
+  modal(p.name, `
+    <div class="thumb" style="border-radius:14px;margin-bottom:16px">${p.emoji}</div>
+    <p style="font-size:14px;color:#334155;line-height:1.6">${p.desc}</p>
+    
+    <div style="margin:16px 0;background:#f8fafc;padding:14px;border-radius:12px;border:1px solid #e2e8f0">
+      <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px">
+        <span class="muted">Category:</span> <b>${p.category}</b>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px">
+        <span class="muted">GST Included:</span> <b>${p.gst || 18}%</b>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:13px">
+        <span class="muted">Learning Guide Link:</span> <a href="${p.drive || '#'}" target="_blank" style="color:var(--primary);font-weight:700">Open Google Drive Docs ↗</a>
+      </div>
+    </div>
+
+    <div class="price-box" style="margin-bottom:18px">
+      <span class="price">₹${p.price.toLocaleString()}</span>
+      <span class="mrp">₹${p.mrp.toLocaleString()}</span>
+    </div>
+
+    <div style="display:flex;gap:10px">
+      <button class="secondary" onclick="addCart(${i});closeModal()" style="flex:1">Add to Cart</button>
+      <button class="primary" onclick="addCart(${i});openCart()" style="flex:1">Buy Now</button>
+    </div>
+  `);
+}
+
+function addCart(i) {
+  cart.push(products[i]);
+  updateCartBadge();
+  toast(`"${products[i].name}" added to cart!`);
+}
+
+function updateCartBadge() {
+  $('cartCount').textContent = cart.length;
+  $('headerCartBadge').textContent = cart.length;
+}
+
+function openCart() {
+  if (!cart.length) {
+    return modal('Your Shopping Cart', `
+      <div style="text-align:center;padding:30px 10px">
+        <div style="font-size:48px;margin-bottom:10px">🛒</div>
+        <h3>Your Cart is Empty</h3>
+        <p class="muted" style="margin:6px 0 18px">Browse PROJECT WALA store products and add items to your cart.</p>
+        <button class="primary" onclick="closeModal();showPage('buy')" style="width:auto">Explore Products</button>
+      </div>
+    `);
+  }
+
+  const total = cart.reduce((sum, item) => sum + item.price, 0);
+  const itemsHtml = cart.map((item, idx) => `
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #e2e8f0">
+      <div>
+        <b>${item.emoji} ${item.name}</b>
+        <p class="muted" style="font-size:12px">${item.category}</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <b style="font-size:15px">₹${item.price.toLocaleString()}</b>
+        <button class="btn-danger" style="padding:4px 8px;border-radius:6px" onclick="removeFromCart(${idx})">✕</button>
+      </div>
+    </div>
+  `).join('');
+
+  modal('Shopping Cart (' + cart.length + ' items)', `
+    <div>${itemsHtml}</div>
+    <div style="margin-top:18px;padding-top:14px;border-top:2px dashed #cbd5e1;display:flex;justify-content:space-between;align-items:center">
+      <span style="font-size:16px;font-weight:700">Total Order Amount:</span>
+      <span style="font-size:22px;font-weight:900;color:var(--primary)">₹${total.toLocaleString()}</span>
+    </div>
+    <div style="margin-top:20px;display:flex;gap:10px">
+      <button class="secondary" onclick="cart=[];updateCartBadge();closeModal()" style="flex:1">Clear Cart</button>
+      <button class="primary" onclick="checkoutWhatsApp(${total})" style="flex:2">Place Order on WhatsApp 💬</button>
+    </div>
+  `);
+}
+
+function removeFromCart(index) {
+  cart.splice(index, 1);
+  updateCartBadge();
+  if (cart.length > 0) openCart();
+  else closeModal();
+  toast('Item removed from cart');
+}
+
+function checkoutWhatsApp(total) {
+  const itemNames = cart.map(i => `• ${i.name} (₹${i.price})`).join('\n');
+  const orderId = '#PW' + (1000 + orders.length + 1);
+
+  // Add to Admin orders
+  orders.unshift({
+    id: orderId,
+    customer: currentUser.name,
+    phone: $('profilePhone') ? $('profilePhone').value : '+91 98765 43210',
+    product: cart.map(i => i.name).join(', '),
+    amount: total,
+    date: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }),
+    status: 'Pending'
+  });
+  saveState();
+
+  const msg = `*NEW ORDER FROM PROJECT WALA*\nOrder ID: ${orderId}\nCustomer: ${currentUser.name}\n\n*Items:*\n${itemNames}\n\n*Total Amount:* ₹${total}\n\nPlease confirm availability and dispatch instructions!`;
+  whatsapp(msg);
+  cart = [];
+  updateCartBadge();
+  closeModal();
+  toast('Order placed successfully! Connecting to WhatsApp invoice.');
+}
+
+// --- ADMIN MANAGEMENT LOGIC ---
+function renderAdmin() {
+  // Update Stats
+  $('statStudents').textContent = students.length;
+  $('statCourses').textContent = courses.length;
+  $('statVideos').textContent = courses.reduce((acc, c) => acc + (c.videos || 0), 0);
+  $('statProducts').textContent = products.length;
+  $('statPendingOrders').textContent = orders.filter(o => o.status === 'Pending').length;
+  $('statDeliveredOrders').textContent = orders.filter(o => o.status === 'Delivered').length;
+
+  // Render Students Table
+  $('studentRows').innerHTML = students.map((s, i) => `
+    <tr>
+      <td><b>${s.name}</b></td>
+      <td>${s.father || '-'}</td>
+      <td>${s.std || '-'}</td>
+      <td>${s.school || '-'}</td>
+      <td><span style="font-family:monospace;font-weight:700">${s.roll || '-'}</span></td>
+      <td>${s.course || '-'}</td>
+      <td><span class="badge badge-active">${s.status || 'Active'}</span></td>
+      <td>
+        <button class="btn-edit" onclick="editStudent(${i})">Edit</button>
+        <button class="btn-danger" onclick="deleteStudent(${i})">Delete</button>
+      </td>
+    </tr>
+  `).join('');
+
+  // Render Courses Admin Table
+  $('courseAdminRows').innerHTML = courses.map((c, i) => `
+    <tr>
+      <td><b>${c.emoji} ${c.name}</b></td>
+      <td>${c.teacher}</td>
+      <td>${c.subject}</td>
+      <td>${c.videos} Videos</td>
+      <td>${c.students || 45} Students</td>
+      <td>
+        <button class="btn-edit" onclick="toast('Edit course coming up')">Edit</button>
+        <button class="btn-danger" onclick="courses.splice(${i},1);saveState();renderAdmin()">Delete</button>
+      </td>
+    </tr>
+  `).join('');
+
+  // Render Products Admin Table
+  $('productAdminRows').innerHTML = products.map((p, i) => `
+    <tr>
+      <td><b>${p.emoji} ${p.name}</b></td>
+      <td><span class="badge" style="background:#e0e7ff;color:#3730a3">${p.category}</span></td>
+      <td><b>₹${p.price.toLocaleString()}</b></td>
+      <td><span style="text-decoration:line-through;color:#94a3b8">₹${p.mrp.toLocaleString()}</span></td>
+      <td>${p.gst || 18}%</td>
+      <td><b style="color:${p.stock > 5 ? '#16a34a' : '#dc2626'}">${p.stock}</b></td>
+      <td>
+        <button class="btn-edit" onclick="editProduct(${i})">Edit</button>
+        <button class="btn-danger" onclick="deleteProduct(${i})">Delete</button>
+      </td>
+    </tr>
+  `).join('');
+
+  // Render Orders Table
+  renderOrdersTable(orders);
+
+  // Render Customers Table
+  $('customerRows').innerHTML = customers.map(c => `
+    <tr>
+      <td><b>${c.name}</b></td>
+      <td>${c.phone}</td>
+      <td>${c.email}</td>
+      <td>${c.orders}</td>
+      <td><b>${c.purchase}</b></td>
+      <td><span class="badge badge-active">${c.status}</span></td>
+    </tr>
+  `).join('');
+
+  // Render Announcements List
+  renderAnnouncementsAdmin();
+}
+
+function renderOrdersTable(ordList) {
+  $('orderRows').innerHTML = ordList.map((o, i) => {
+    let badgeClass = 'badge-pending';
+    if (o.status === 'Delivered') badgeClass = 'badge-delivered';
+    else if (o.status === 'Cancelled') badgeClass = 'badge-cancelled';
+    else if (o.status === 'Processing' || o.status === 'Confirmed') badgeClass = 'badge-processing';
+
+    return `
+      <tr>
+        <td><b style="color:var(--primary)">${o.id}</b></td>
+        <td><b>${o.customer}</b><br><small class="muted">${o.phone || ''}</small></td>
+        <td>${o.product}</td>
+        <td><b>₹${Number(o.amount).toLocaleString()}</b></td>
+        <td>${o.date}</td>
+        <td><span class="badge ${badgeClass}">${o.status}</span></td>
+        <td>
+          <button class="btn-edit" onclick="changeOrderStatus(${i})">Change Status</button>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function filterOrders(status, btn) {
+  document.querySelectorAll('#orders .order-tab').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  if (status === 'All') renderOrdersTable(orders);
+  else renderOrdersTable(orders.filter(o => o.status.toLowerCase() === status.toLowerCase()));
+}
+
+function changeOrderStatus(i) {
+  const o = orders[i];
+  modal('Update Order Status (' + o.id + ')', `
+    <p class="muted" style="margin-bottom:14px">Customer: <b>${o.customer}</b> • Amount: <b>₹${o.amount}</b></p>
+    <div class="field">
+      <label>Order Fulfillment Status</label>
+      <select id="newOrderStatus">
+        <option value="Pending" ${o.status==='Pending'?'selected':''}>Pending</option>
+        <option value="Confirmed" ${o.status==='Confirmed'?'selected':''}>Confirmed</option>
+        <option value="Processing" ${o.status==='Processing'?'selected':''}>Processing</option>
+        <option value="Out for Delivery" ${o.status==='Out for Delivery'?'selected':''}>Out for Delivery</option>
+        <option value="Delivered" ${o.status==='Delivered'?'selected':''}>Delivered</option>
+        <option value="Cancelled" ${o.status==='Cancelled'?'selected':''}>Cancelled</option>
+      </select>
+    </div>
+    <button class="primary" onclick="saveOrderStatus(${i})">Save New Status</button>
+  `);
+}
+
+function saveOrderStatus(i) {
+  orders[i].status = $('newOrderStatus').value;
+  saveState();
+  closeModal();
+  renderAdmin();
+  toast('Order status updated to ' + orders[i].status);
+}
+
+// --- ADD STUDENT ---
+function addStudent() {
+  const name = $('sName').value.trim();
+  if (!name) return toast('Please enter Student Name');
+
+  const newStd = {
+    name: name,
+    father: $('sFather').value.trim() || '-',
+    mother: $('sMother').value.trim() || '-',
+    std: $('sStd').value,
+    school: $('sSchool').value.trim() || 'Guide Classes',
+    roll: $('sRoll').value.trim() || 'PW-' + (100 + students.length + 1),
+    phone: $('sPhone').value.trim() || '-',
+    course: $('sCourse').value,
+    status: 'Active',
+    username: $('sUser').value.trim() || name.toLowerCase().replace(/\s+/g, '')
+  };
+
+  students.push(newStd);
+  saveState();
+  toast('Student added successfully!');
+  
+  // Clear inputs
+  $('sName').value = '';
+  $('sFather').value = '';
+  $('sMother').value = '';
+  $('sSchool').value = '';
+  $('sRoll').value = '';
+  $('sPhone').value = '';
+  $('sUser').value = '';
+  $('sPass').value = '';
+
+  renderAdmin();
+  adminPage('students');
+}
+
+function deleteStudent(i) {
+  if (confirm(`Are you sure you want to delete student "${students[i].name}"?`)) {
+    students.splice(i, 1);
+    saveState();
+    renderAdmin();
+    toast('Student removed');
+  }
+}
+
+function editStudent(i) {
+  const s = students[i];
+  modal('Edit Student Details', `
+    <div class="field"><label>Student Name</label><input id="edit_sName" value="${s.name}"></div>
+    <div class="field"><label>Father Name</label><input id="edit_sFather" value="${s.father || ''}"></div>
+    <div class="field"><label>Standard</label><input id="edit_sStd" value="${s.std || ''}"></div>
+    <div class="field"><label>School</label><input id="edit_sSchool" value="${s.school || ''}"></div>
+    <div class="field"><label>Tuition Roll No.</label><input id="edit_sRoll" value="${s.roll || ''}"></div>
+    <button class="primary" onclick="saveStudentEdit(${i})">Save Changes</button>
+  `);
+}
+
+function saveStudentEdit(i) {
+  students[i].name = $('edit_sName').value;
+  students[i].father = $('edit_sFather').value;
+  students[i].std = $('edit_sStd').value;
+  students[i].school = $('edit_sSchool').value;
+  students[i].roll = $('edit_sRoll').value;
+  saveState();
+  closeModal();
+  renderAdmin();
+  toast('Student details updated!');
+}
+
+// --- ADD COURSE VIDEO ---
+function addCourseVideo() {
+  const cIndex = Number($('vCourse').value) || 0;
+  const title = $('vTitle').value.trim();
+  if (!title) return toast('Please enter Video Title');
+
+  if (!courses[cIndex].lessons) courses[cIndex].lessons = [];
+  courses[cIndex].lessons.push(title);
+  courses[cIndex].videos = (courses[cIndex].videos || 0) + 1;
+  saveState();
+
+  $('vTitle').value = '';
+  $('vLink').value = '';
+  $('vDesc').value = '';
+  
+  toast('Video lesson added to ' + courses[cIndex].name);
+  renderCourses();
+  renderAdmin();
+  adminPage('coursesAdmin');
+}
+
+// --- ADD PRODUCT ---
+function addProduct() {
+  const name = $('pName').value.trim();
+  const price = Number($('pPrice').value);
+  const mrp = Number($('pMrp').value) || price;
+
+  if (!name || isNaN(price)) return toast('Please enter Product Name and Price');
+
+  products.push({
+    id: 'p' + (products.length + 1),
+    name: name,
+    price: price,
+    mrp: mrp,
+    emoji: '📦',
+    category: $('pCategory').value,
+    stock: Number($('pStock').value) || 10,
+    gst: Number($('pGst').value) || 18,
+    drive: $('pDrive').value.trim() || 'https://drive.google.com',
+    desc: $('pDesc').value.trim() || 'High quality educational and project product.'
+  });
+
+  saveState();
+  toast('Product published to store!');
+
+  $('pName').value = '';
+  $('pPrice').value = '';
+  $('pMrp').value = '';
+  $('pDesc').value = '';
+  $('pDrive').value = '';
+
+  renderProducts();
+  renderAdmin();
+  adminPage('productsAdmin');
+}
+
+function deleteProduct(i) {
+  if (confirm(`Delete product "${products[i].name}"?`)) {
+    products.splice(i, 1);
+    saveState();
+    renderProducts();
+    renderAdmin();
+    toast('Product deleted');
+  }
+}
+
+function editProduct(i) {
+  const p = products[i];
+  modal('Edit Product', `
+    <div class="field"><label>Product Name</label><input id="edit_pName" value="${p.name}"></div>
+    <div class="field"><label>Selling Price (₹)</label><input id="edit_pPrice" type="number" value="${p.price}"></div>
+    <div class="field"><label>MRP (₹)</label><input id="edit_pMrp" type="number" value="${p.mrp}"></div>
+    <div class="field"><label>Stock</label><input id="edit_pStock" type="number" value="${p.stock}"></div>
+    <button class="primary" onclick="saveProductEdit(${i})">Save Changes</button>
+  `);
+}
+
+function saveProductEdit(i) {
+  products[i].name = $('edit_pName').value;
+  products[i].price = Number($('edit_pPrice').value);
+  products[i].mrp = Number($('edit_pMrp').value);
+  products[i].stock = Number($('edit_pStock').value);
+  saveState();
+  closeModal();
+  renderProducts();
+  renderAdmin();
+  toast('Product updated!');
+}
+
+// --- ANNOUNCEMENTS / THOUGHTS MANAGER ---
+function renderAnnouncementsAdmin() {
+  $('announcementList').innerHTML = announcements.map((text, i) => `
+    <div class="announcement-item">
+      <div>
+        <b style="font-size:14px">${text}</b>
+        <p class="muted" style="font-size:12px;margin-top:2px">● Active on student ticker</p>
+      </div>
+      <button class="btn-danger" onclick="deleteAnnouncement(${i})">Delete</button>
+    </div>
+  `).join('');
+  updateTicker();
+}
+
+function addAnnouncement() {
+  const text = $('announcementInput').value.trim();
+  if (!text) return toast('Please enter announcement text');
+
+  announcements.unshift(text);
+  saveState();
+  $('announcementInput').value = '';
+  renderAnnouncementsAdmin();
+  toast('New announcement added to live ticker!');
+}
+
+function deleteAnnouncement(i) {
+  announcements.splice(i, 1);
+  saveState();
+  renderAnnouncementsAdmin();
+  toast('Announcement removed');
+}
+
+function updateTicker() {
+  if ($('tickerContent')) {
+    $('tickerContent').textContent = announcements.join('  •  ') || '💡 Welcome to PROJECT WALA • Empowering Science Students • Guide Classes';
+  }
+}
+
+// --- SEARCH FILTER ---
+function searchAll(q) {
+  q = q.toLowerCase();
+  document.querySelectorAll('#userApp .card').forEach(c => {
+    c.style.display = c.innerText.toLowerCase().includes(q) ? 'flex' : 'none';
+  });
+}
+
+// --- MODAL & TOAST HELPERS ---
+function modal(title, body) {
+  $('modalTitle').textContent = title;
+  $('modalBody').innerHTML = body;
+  $('modal').classList.add('show');
+}
+
+function closeModal() {
+  $('modal').classList.remove('show');
+}
+
+function toast(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  clearTimeout(window.tt);
+  window.tt = setTimeout(() => t.style.display = 'none', 2400);
+}
+
+// Close modal on escape or background click
+window.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+$('modal').addEventListener('click', e => { if (e.target === $('modal')) closeModal(); });
+
+// Initialize
+renderCourses();
+renderProducts();
+renderAdmin();
+updateTicker();
+</script>
+</body>
+</html>

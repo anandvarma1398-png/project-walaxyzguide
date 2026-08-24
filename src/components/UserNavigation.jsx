@@ -39,6 +39,7 @@ export default function UserNavigation() {
     { icon: BookOpen, label: 'My Courses', path: '/user/courses' },
     { icon: ShoppingBag, label: 'Buy', path: '/user/store' },
     { icon: Mail, label: 'Contact', path: '/user/contact' },
+    { icon: User, label: 'Profile', path: '/user/profile' },
   ];
 
   const studentName = userData?.studentName || userData?.displayName || userData?.name || 'Student';
@@ -158,13 +159,13 @@ export default function UserNavigation() {
 
                     <button
                       onClick={() => {
-                        navigate('/user/courses');
+                        navigate('/user/profile');
                         setShowProfileMenu(false);
                       }}
                       className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800/80 rounded-lg transition"
                     >
-                      <BookOpen size={16} className="text-blue-400" />
-                      <span>My Enrolled Courses</span>
+                      <User size={16} className="text-blue-400" />
+                      <span>My Profile</span>
                     </button>
 
                     <button

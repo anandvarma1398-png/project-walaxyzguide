@@ -11,6 +11,7 @@ import UserHomePage from './pages/user/UserHomePage';
 import MyCoursesPage from './pages/user/MyCoursesPage';
 import StoreStorePage from './pages/user/StoreStorePage';
 import ContactPage from './pages/user/ContactPage';
+import ProfilePage from './pages/user/ProfilePage';
 
 // Admin Pages
 import AdminLoginPage from './pages/admin/AdminLoginPage';
@@ -64,6 +65,14 @@ function App() {
             element={
               <ProtectedRoute>
                 <ContactPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/user/profile"
+            element={
+              <ProtectedRoute>
+                <ProfilePage />
               </ProtectedRoute>
             }
           />

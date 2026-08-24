@@ -18,6 +18,21 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
+  const createLocalAuthUser = (student) => ({
+    uid: student.id,
+    email: student.email,
+    displayName: student.studentName || student.name,
+    role: 'student'
+  });
+
+  const saveLocalSession = (authUser, student) => {
+    localStorage.setItem('studentSession', JSON.stringify({ authUser, student }));
+    setUser(authUser);
+    setUserData(student);
+    setIsAdmin(false);
+    return authUser;
+  };
+
   useEffect(() => {
     initializeDatabase();
 
@@ -33,8 +48,21 @@ export function AuthProvider({ children }) {
 
     return onAuthStateChanged(auth, async (firebaseUser) => {
       if (!firebaseUser) {
-        setUser(null);
-        setUserData(null);
+        const savedStudentSession = localStorage.getItem('studentSession');
+        if (savedStudentSession) {
+          try {
+            const parsed = JSON.parse(savedStudentSession);
+            if (parsed?.authUser && parsed?.student) {
+              setUser(parsed.authUser);
+              setUserData(parsed.student);
+            }
+          } catch (sessionError) {
+            localStorage.removeItem('studentSession');
+          }
+        } else {
+          setUser(null);
+          setUserData(null);
+        }
         setLoading(false);
         return;
       }
@@ -47,6 +75,15 @@ export function AuthProvider({ children }) {
         role: 'student'
       });
       setUserData(student);
+      localStorage.setItem('studentSession', JSON.stringify({
+        authUser: {
+          uid: firebaseUser.uid,
+          email: firebaseUser.email,
+          displayName: firebaseUser.displayName || student?.studentName || student?.name,
+          role: 'student'
+        },
+        student
+      }));
       setLoading(false);
     });
   }, []);
@@ -75,25 +112,37 @@ export function AuthProvider({ children }) {
         email = matchedStudent.email;
       }
 
-      const credential = await signInWithEmailAndPassword(auth, email, password);
-      const matchedStudent = await studentService.getStudent(credential.user.uid);
-      if (matchedStudent?.status === 'inactive') {
-        await signOut(auth);
-        throw new Error('Your student account is currently inactive. Please contact Anand Varma on WhatsApp.');
+      try {
+        const credential = await signInWithEmailAndPassword(auth, email, password);
+        const matchedStudent = await studentService.getStudent(credential.user.uid);
+        if (matchedStudent?.status === 'inactive') {
+          await signOut(auth);
+          throw new Error('Your student account is currently inactive. Please contact Anand Varma on WhatsApp.');
+        }
+
+        return saveLocalSession(createLocalAuthUser({
+          ...matchedStudent,
+          id: credential.user.uid,
+          email: credential.user.email,
+          studentName: credential.user.displayName || matchedStudent?.studentName || matchedStudent?.name
+        }), matchedStudent);
+      } catch (firebaseError) {
+        const students = await studentService.getStudents();
+        const localStudent = students.find(student =>
+          (student.email || '').toLowerCase() === email && student.password === password
+        );
+
+        if (!localStudent) {
+          throw firebaseError.code === 'auth/invalid-credential' || firebaseError.code === 'auth/user-not-found'
+            ? new Error('Invalid username/email or password.')
+            : firebaseError;
+        }
+        if (localStudent.status === 'inactive') {
+          throw new Error('Your student account is currently inactive. Please contact Anand Varma on WhatsApp.');
+        }
+
+        return saveLocalSession(createLocalAuthUser(localStudent), localStudent);
       }
-
-      const authUser = {
-        uid: credential.user.uid,
-        email: credential.user.email,
-        displayName: credential.user.displayName || matchedStudent?.studentName || matchedStudent?.name,
-        role: 'student'
-      };
-
-      setUser(authUser);
-      setUserData(matchedStudent);
-      setIsAdmin(false);
-
-      return authUser;
     } catch (err) {
       setError(err.message);
       throw err;
@@ -119,21 +168,17 @@ export function AuthProvider({ children }) {
         status: 'active'
       };
 
-      const credential = await createUserWithEmailAndPassword(auth, email, password);
-      await updateProfile(credential.user, { displayName });
-      const studentId = await studentService.addStudent(newStudent, credential.user.uid);
-      newStudent.id = credential.user.uid;
-
-      const authUser = {
-        uid: credential.user.uid,
-        email: credential.user.email,
-        displayName: credential.user.displayName || displayName,
-        role: 'student'
-      };
-
-      setUser(authUser);
-      setUserData(newStudent);
-      return authUser;
+      try {
+        const credential = await createUserWithEmailAndPassword(auth, email, password);
+        await updateProfile(credential.user, { displayName });
+        newStudent.id = credential.user.uid;
+        await studentService.addStudent(newStudent, credential.user.uid);
+        return saveLocalSession(createLocalAuthUser(newStudent), newStudent);
+      } catch (firebaseError) {
+        const studentId = await studentService.addStudent(newStudent);
+        newStudent.id = studentId;
+        return saveLocalSession(createLocalAuthUser(newStudent), newStudent);
+      }
     } catch (err) {
       setError(err.message);
       throw err;

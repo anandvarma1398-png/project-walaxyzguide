@@ -1,0 +1,22 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../context"
+		},
+		{
+			"path": "../pages"
+		},
+		{
+			"path": "../services"
+		},
+		{
+			"path": "../styles"
+		},
+		{
+			"path": "../utils"
+		}
+	]
+}
